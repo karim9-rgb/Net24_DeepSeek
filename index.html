@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net24 - আপনার বিশ্বস্ত ইন্টারনেট পরিষেবা প্রদানকারী</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset and Variables */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        /* Background Overlay for better text readability */
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: 0;
+        }
+
+        .section-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #0ca678;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+
+        .hero::before {
+            background: rgba(37, 99, 235, 0.85);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* Services Section */
+        .services {
+            background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Packages Section */
+        .packages {
+            background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .package-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .package-table th, .package-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .package-table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .package-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .package-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .highlight {
+            background: #dbeafe !important;
+            font-weight: 600;
+        }
+
+        /* Features Section */
+        .features {
+            background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        .feature-content h3 {
+            margin-bottom: 10px;
+        }
+
+        /* About Section */
+        .about {
+            background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-item {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin: 0 15px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .testimonial-role {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--border-radius);
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 0 0 30px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .service-card, .testimonial-item, .contact-form {
+                padding: 20px;
+            }
+            
+            .package-table {
+                font-size: 0.9rem;
+            }
+            
+            .package-table th, .package-table td {
+                padding: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <!-- Replace with your actual logo file -->
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB2aWV3Qm94PSIwIDAgMTUwIDUwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiByeD0iNSIgZmlsbD0iIzI1NjNlYiIvPgo8dGV4dCB4PSI3NSIgeT0iMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIj5OZXQyNDwvdGV4dD4KPC9zdmc+" alt="Net24 Logo">
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">হোম</a></li>
+                    <li><a href="#services">আমাদের সেবাসমূহ</a></li>
+                    <li><a href="#packages">প্যাকেজসমূহ</a></li>
+                    <li><a href="#features">বিশেষ সুবিধা</a></li>
+                    <li><a href="#about">আমাদের সম্পর্কে</a></li>
+                    <li><a href="#testimonials">প্রশংসাপত্র</a></li>
+                    <li><a href="#contact">যোগাযোগ</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="section-content">
+                <div class="hero-content">
+                    <h1>মিরপুর ২ নং সেকশনের সেরা ব্রডব্যান্ড ইন্টারনেট পরিষেবা</h1>
+                    <p>ফাইবার অপটিক কানেক্টিভিটি সহ ২৪/৭ নির্ভরযোগ্য গতির অভিজ্ঞতা নিন। সবচেয়ে সাশ্রয়ী মূল্যে আনলিমিটেড ডেটা উপভোগ করুন।</p>
+                    <div class="hero-btns">
+                        <a href="#packages" class="btn">প্যাকেজ দেখুন</a>
+                        <a href="#contact" class="btn btn-secondary">যোগাযোগ করুন</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-content">
+                <div class="section-title">
+                    <h2>আমাদের সেবাসমূহ</h2>
+                    <p>বিভিন্ন ধরনের ইন্টারনেট পরিষেবা যা আপনার দৈনন্দিন প্রয়োজন মেটাতে তৈরি</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>হোম ব্রডব্যান্ড</h3>
+                        <p>বাসা-বাড়ির জন্য উচ্চগতির ফাইবার ইন্টারনেট পরিষেবা। বাফারলেস ভিডিও স্ট্রিমিং এবং গেমিংয়ের অভিজ্ঞতা নিন।</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>কর্পোরেট ইন্টারনেট</h3>
+                        <p>ব্যবসায়িক প্রতিষ্ঠানের জন্য ডেডিকেটেড ইন্টারনেট কানেকশন। সর্বোচ্চ আপটাইম এবং নিরাপত্তা নিশ্চিত।</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h3>ওয়াই-ফাই সেটআপ</h3>
+                        <p>বাসা বা অফিসের জন্য প্রফেশনাল ওয়াই-ফাই নেটওয়ার্ক সেটআপ সার্ভিস। পুরো এলাকা কভারেজ নিশ্চিত।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="packages">
+        <div class="container">
+            <div class="section-content">
+                <div class="section-title">
+                    <h2>ইন্টারনেট প্যাকেজসমূহ</h2>
+                    <p>আপনার বাজেট এবং প্রয়োজন অনুযায়ী সেরা প্যাকেজ নির্বাচন করুন</p>
+                </div>
+                <table class="package-table">
+                    <thead>
+                        <tr>
+                            <th>প্যাকেজের নাম</th>
+                            <th>ব্যান্ডউইথ</th>
+                            <th>মূল্য (মাসিক)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>4Mbps-PKG</td>
+                            <td>4 Mbps</td>
+                            <td>৫০০ টাকা</td>
+                        </tr>
+                        <tr>
+                            <td>5Mbps-PKG</td>
+                            <td>5 Mbps</td>
+                            <td>৬০০ টাকা</td>
+                        </tr>
+                        <tr>
+                            <td>8Mbps-PKG</td>
+                            <td>8 Mbps</td>
+                            <td>৭০০ টাকা</td>
+                        </tr>
+                        <tr class="highlight">
+                            <td>10Mbps-PKG</td>
+                            <td>10 Mbps</td>
+                            <td>৯০০ টাকা</td>
+                        </tr>
+                        <tr>
+                            <td>15Mbps-PKG</td>
+                            <td>15 Mbps</td>
+                            <td>১,২০০ টাকা</td>
+                        </tr>
+                        <tr>
+                            <td>20Mbps-PKG</td>
+                            <td>20 Mbps</td>
+                            <td>১,৭০০ টাকা</td>
+                        </tr>
+                        <tr>
+                            <td>25Mbps-PKG</td>
+                            <td>25 Mbps</td>
+                            <td>২,০০০ টাকা</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-content">
+                <div class="section-title">
+                    <h2>বিশেষ সুবিধাসমূহ</h2>
+                    <p>Net24 এর সাথে পাচ্ছেন এক্সক্লুসিভ সব সুবিধা</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>বাফারলেস স্ট্রিমিং</h3>
+                            <p>ফেসবুক, ইউটিউব, নেটফ্লিক্স, বিগো, টিকটক এবং অন্যান্য প্লাটফর্মে বাফারলেস ভিডিও স্ট্রিমিং</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>আনলিমিটেড ডেটা</h3>
+                            <p>কোনো FUP (ফেয়ার ইউজ পলিসি) নেই, সম্পূর্ণ আনলিমিটেড ডেটা ব্যবহার করুন</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>২৪/৭ নির্ভুল গতি</h3>
+                            <p>২৪ ঘন্টা নির্ভুল গতি নিশ্চিত, দিন-রাত যেকোনো সময় একই গতির অভিজ্ঞতা</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>২৪/৭/৩৬৫ হেল্পডেস্ক</h3>
+                            <p>সারাবছর ২৪ ঘন্টা কাস্টমার সার্ভিস, যেকোনো সমস্যায় দ্রুত সমাধান</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>মিরপুর ২ নং সেকশন কভারেজ</h3>
+                            <p>মিরপুর ২ নং সেকশনের সম্পূর্ণ নেটওয়ার্ক কভারেজ নিশ্চিত</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>সাশ্রয়ী মূল্য</h3>
+                            <p>সবচেয়ে সাশ্রয়ী মূল্যে সর্বোচ্চ মানের ইন্টারনেট পরিষেবা</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-content">
+                <div class="section-title">
+                    <h2>আমাদের সম্পর্কে</h2>
+                    <p>Net24 সম্পর্কে জানুন আমাদের যাত্রা এবং লক্ষ্য</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>বাংলাদেশের বিশ্বস্ত ইন্টারনেট পরিষেবা প্রদানকারী</h2>
+                        <p>Net24 একটি বহুমুখী বাংলাদেশী ব্রডব্যান্ড ইন্টারনেট পরিষেবা প্রদানকারী প্রতিষ্ঠান। আমরা মিরপুর ২ নং সেকশনে বাসা-বাড়ির জন্য স্থানীয় ব্রডব্যান্ড ইন্টারনেট পরিষেবা প্রদান করে থাকি।</p>
+                        <p>আমাদের লক্ষ্য হলো সাশ্রয়ী মূল্যে উচ্চগতির ইন্টারনেট পরিষেবা সরবরাহ করে ডিজিটাল বাংলাদেশ গড়ার লক্ষ্যে অবদান রাখা। আমরা বিশ্বাস করি যে দ্রুত ও নির্ভরযোগ্য ইন্টারনেট সংযোগ আধুনিক জীবনের একটি মৌলিক প্রয়োজন।</p>
+                        <p>আমাদের অভিজ্ঞ টেকনিশিয়ান এবং সাপোর্ট স্টাফ সবসময় প্রস্তুত আপনার যেকোনো সমস্যা সমাধানে। আমরা গ্রাহক সন্তুষ্টিকে সর্বোচ্চ গুরুত্ব দিয়ে কাজ করি।</p>
+                        <a href="#contact" class="btn">আমাদের সাথে যোগাযোগ করুন</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Net24 Team">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-content">
+                <div class="section-title">
+                    <h2>গ্রাহকদের মতামত</h2>
+                    <p>আমাদের সেবা নিয়ে গ্রাহকরা কি বলছেন</p>
+                </div>
+                <div class="testimonial-slider">
+                    <div class="testimonial-item">
+                        <div class="testimonial-text">
+                            "Net24 এর ইন্টারনেট সেবা নেওয়ার পর থেকে আমার অনলাইন ক্লাস এবং ভিডিও কলে কোন সমস্যা হয়নি। গতি সবসময় স্থির থাকে এবং মূল্যও খুব যুক্তিসঙ্গত।"
+                        </div>
+                        <div class="testimonial-author">রহিমা আক্তার</div>
+                        <div class="testimonial-role">শিক্ষিকা, মিরপুর ২</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-content">
+                <div class="section-title">
+                    <h2>যোগাযোগ করুন</h2>
+                    <p>আমাদের সাথে যোগাযোগ করে বিস্তারিত জানুন</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3>আমাদের ঠিকানা</h3>
+                                <p>বাড়ি # ১, রাস্তা # ১, বল্ক # এইচ, সেকশন # ২, মিরপুর, ঢাকা-১২১৬, বাংলাদেশ</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3>ফোন নম্বর</h3>
+                                <p>+880 1976-492006 (Office)</p>
+                                <p>+880 1711-074926 (Manju)</p>
+                                <p>+880 1732-601186 (Babul)</p>
+                                <p>+880 1949-216333 (Sohan)</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3>ইমেইল ঠিকানা</h3>
+                                <p>info@net24.com.bd</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div>
+                                <h3>ওয়েবসাইট</h3>
+                                <p>https://karim9-rgb.github.io/Net24_Qwen/</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3>সাপোর্হ সময়</h3>
+                                <p>২৪/৭/৩৬৫</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">আপনার নাম</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">ফোন নম্বর</label>
+                                <input type="tel" id="phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">ইমেইল ঠিকানা</label>
+                                <input type="email" id="email" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">বার্তা</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">বার্তা পাঠান</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Net24</h3>
+                    <p>মিরপুর ২ নং সেকশনের সেরা ব্রডব্যান্ড ইন্টারনেট পরিষেবা প্রদানকারী। সাশ্রয়ী মূল্যে উচ্চগতির ইন্টারনেটের জন্য আজই যোগাযোগ করুন।</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>দ্রুত লিংক</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">হোম</a></li>
+                        <li><a href="#services">সেবাসমূহ</a></li>
+                        <li><a href="#packages">প্যাকেজ</a></li>
+                        <li><a href="#about">আমাদের সম্পর্কে</a></li>
+                        <li><a href="#contact">যোগাযোগ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>আমাদের সেবাসমূহ</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">হোম ব্রডব্যান্ড</a></li>
+                        <li><a href="#">কর্পোরেট ইন্টারনেট</a></li>
+                        <li><a href="#">ওয়াই-ফাই সেটআপ</a></li>
+                        <li><a href="#">নেটওয়ার্ক সলিউশন</a></li>
+                        <li><a href="#">টেকনিক্যাল সাপোর্ট</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>সাবস্ক্রাইব করুন</h3>
+                    <p>আমাদের সর্বশেষ অফার এবং আপডেট পেতে ইমেইল ঠিকানা লিখুন</p>
+                    <form class="subscribe-form">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="আপনার ইমেইল">
+                            <button type="submit" class="btn" style="margin-top: 10px; width: 100%;">সাবস্ক্রাইব</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Net24. সকল স্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('আপনার বার্তা সফলভাবে পাঠানো হয়েছে! আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।');
+            this.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'white';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
